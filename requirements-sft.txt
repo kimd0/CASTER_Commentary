@@ -1,0 +1,7 @@
+# Linux CUDA environment for full-shard Llama training.
+torch
+transformers>=4.51,<5
+accelerate>=1.2.1,<2
+unsloth
+datasets
+bitsandbytes

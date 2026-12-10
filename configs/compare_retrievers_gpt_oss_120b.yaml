@@ -1,0 +1,41 @@
+suite:
+  name: embedding_120b_final
+  group_runs: true
+defaults_file: shared_defaults.yaml
+
+base:
+  generation:
+    backend: openrouter
+    provider_order: [groq]
+    omit_sampling_params: true
+    max_new_tokens: 1024
+    prompt_mode: icl
+    model: openai/gpt-oss-120b
+
+experiments:
+  - name: baseline__zeroshot
+    generation: {prompt_mode: zeroshot}
+
+  - name: baseline__icl_random
+    retrieval: {mode: random}
+
+  - name: bm25__icl
+    retrieval: {mode: bm25}
+
+  - name: qwen3_embedding_0_6b__icl_semantic
+    embedding:
+      model: Qwen/Qwen3-Embedding-0.6B
+      pooling: mean
+
+  - name: qwen3_embedding_8b__icl_semantic
+    embedding:
+      backend: openrouter
+      model: qwen/qwen3-embedding-8b
+      provider_only: [deepinfra]
+
+  - name: simcse_ckpt__icl_semantic
+    embedding:
+      model: checkpoints/qwen3_embedding_simcse_baseline/checkpoint-epoch-10
+      pooling: mean
+
+  - name: proposed_ckpt__icl_semantic

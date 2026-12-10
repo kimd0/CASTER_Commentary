@@ -1,0 +1,29 @@
+suite:
+  name: llama_commentary_sft
+  group_runs: true
+defaults_file: shared_defaults.yaml
+
+base:
+  retrieval:
+    example_context_mode: prev_comment_plus_current
+  generation:
+    backend: local_hf
+    model: checkpoints/llama_commentary_sft/final
+    prompt_mode: icl
+    device: cuda
+    torch_dtype: bfloat16
+    attn_implementation: sdpa
+    use_chat_template: true
+    trust_remote_code: false
+    max_input_length: 4096
+    max_new_tokens: 256
+    do_sample: false
+
+experiments:
+  - name: sft_zeroshot
+    generation: {prompt_mode: zeroshot}
+
+  - name: sft_random_examples
+    retrieval: {mode: random}
+
+  - name: sft_retrieved_examples

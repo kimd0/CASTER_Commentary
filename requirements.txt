@@ -1,0 +1,15 @@
+# Python 3.10+. Install a PyTorch build for your device.
+torch
+transformers>=4.51,<5
+accelerate
+chromadb
+numpy
+PyYAML
+requests
+tqdm
+sacrebleu
+nltk
+rouge-score
+bert-score
+# Retriever training uses FlashAttention 2. Install flash-attn for your CUDA build.
+# Optional experiment tracking (--wandb) also requires wandb.

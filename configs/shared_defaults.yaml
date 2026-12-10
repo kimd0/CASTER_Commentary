@@ -1,0 +1,31 @@
+# Data and checkpoint paths are relative to the directory where the command runs.
+train_file: dataset_tagged_simple/train.jsonl
+valid_file: dataset_tagged_simple/valid.jsonl
+test_file: dataset_tagged_simple/test.jsonl
+output_dir: rag_auto_runs
+
+embedding:
+  backend: local_hf
+  model: checkpoints/qwen3_embedding_pcc_only_random/checkpoint-epoch-5
+  pooling: auto
+  batch_size: 16
+  max_length: 3072
+
+retrieval:
+  mode: semantic
+  top_k: 5
+  overfetch: 30
+  context_mode: train_input
+  exclude_same_match: true
+  require_answer: true
+
+eval_mode: generation
+eval_config:
+  metrics: [bleu4, meteor, rougeL, bertscore]
+  bertscore:
+    model_type: microsoft/deberta-xlarge-mnli
+    lang: en
+    device: auto
+    batch_size: 16
+    max_length: 512
+    rescale_baseline: false

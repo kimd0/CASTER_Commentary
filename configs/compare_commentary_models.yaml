@@ -1,0 +1,47 @@
+suite:
+  name: generation_llms_final
+  group_runs: true
+defaults_file: shared_defaults.yaml
+
+base:
+  embedding:
+    batch_size: 32
+  generation:
+    backend: openrouter
+    provider_order: [groq]
+    omit_sampling_params: true
+    max_new_tokens: 1024
+    prompt_mode: icl
+
+experiments:
+  - name: llama_3.1_8b__zeroshot
+    generation: {model: meta-llama/llama-3.1-8b-instruct, prompt_mode: zeroshot}
+  - name: llama_3.1_8b__icl_random
+    generation: {model: meta-llama/llama-3.1-8b-instruct}
+    retrieval: {mode: random}
+  - name: llama_3.1_8b__icl_semantic
+    generation: {model: meta-llama/llama-3.1-8b-instruct}
+
+  - name: qwen3_32b__zeroshot
+    generation: {model: qwen/qwen3-32b, prompt_mode: zeroshot}
+  - name: qwen3_32b__icl_random
+    generation: {model: qwen/qwen3-32b}
+    retrieval: {mode: random}
+  - name: qwen3_32b__icl_semantic
+    generation: {model: qwen/qwen3-32b}
+
+  - name: gpt_oss_20b__zeroshot
+    generation: {model: openai/gpt-oss-20b, prompt_mode: zeroshot}
+  - name: gpt_oss_20b__icl_random
+    generation: {model: openai/gpt-oss-20b}
+    retrieval: {mode: random}
+  - name: gpt_oss_20b__icl_semantic
+    generation: {model: openai/gpt-oss-20b}
+
+  - name: gpt_oss_120b__zeroshot
+    generation: {model: openai/gpt-oss-120b, prompt_mode: zeroshot}
+  - name: gpt_oss_120b__icl_random
+    generation: {model: openai/gpt-oss-120b}
+    retrieval: {mode: random}
+  - name: gpt_oss_120b__icl_semantic
+    generation: {model: openai/gpt-oss-120b}
