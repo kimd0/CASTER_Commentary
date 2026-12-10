@@ -6,7 +6,6 @@
 
 [![Dataset](https://img.shields.io/badge/🤗%20Dataset-kimd00%2FCASTER-yellow.svg)](https://huggingface.co/datasets/kimd00/CASTER)
 [![Benchmark Repo](https://img.shields.io/badge/GitHub-CASTER%20Benchmark-181717.svg?logo=github)](https://github.com/kimd0/CASTER)
-[![Dataset Paper](https://img.shields.io/badge/DOI-10.1145%2F3767308.3838638-blue.svg)](https://doi.org/10.1145/3767308.3838638)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-CUDA%20%7C%20FlashAttention%202-EE4C2C.svg?logo=pytorch&logoColor=white)](https://pytorch.org/)
 
